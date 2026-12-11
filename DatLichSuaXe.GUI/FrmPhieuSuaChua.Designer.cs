@@ -139,22 +139,6 @@
             this.btnChuyenBuoc.UseVisualStyleBackColor = true;
             this.btnChuyenBuoc.Click += new System.EventHandler(this.btnChuyenBuoc_Click);
             // 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            // 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            // 
-            // 
-            // 
-            // 
-            // 
-            // 
-            // 
-            // 
-            // 
-            // 
-            // 
             // FrmPhieuSuaChua
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
