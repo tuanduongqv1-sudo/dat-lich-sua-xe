@@ -60,6 +60,7 @@
     <Compile Include="DanhMucBUS.cs" />
     <Compile Include="KetQua.cs" />
     <Compile Include="KhachHangBUS.cs" />
+    <Compile Include="LichHenBUS.cs" />
     <Compile Include="NhanVienBUS.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>

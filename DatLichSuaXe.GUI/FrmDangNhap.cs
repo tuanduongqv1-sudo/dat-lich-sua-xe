@@ -41,7 +41,11 @@ namespace DatLichSuaXe.GUI
 
         private void btnDatLich_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("Màn hình đặt lịch làm ở giai đoạn 4.");
+            // Màn hình của khách, đứng riêng ngoài khung MDI
+            using (FrmDatLich frm = new FrmDatLich())
+            {
+                frm.ShowDialog(this);
+            }
         }
 
         private void btnTraCuu_Click(object sender, EventArgs e)

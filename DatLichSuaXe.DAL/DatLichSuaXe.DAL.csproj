@@ -57,6 +57,7 @@
     <Compile Include="HangMuc.cs" />
     <Compile Include="HangMucDAL.cs" />
     <Compile Include="KhachHangDAL.cs" />
+    <Compile Include="LichHenDAL.cs" />
     <Compile Include="HoaDon.cs" />
     <Compile Include="KhachHang.cs" />
     <Compile Include="LichHen.cs" />
