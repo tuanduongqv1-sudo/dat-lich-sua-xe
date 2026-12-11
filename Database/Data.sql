@@ -3,7 +3,7 @@ GO
 
 -- Nhân viên: mật khẩu của tất cả là 123456
 INSERT INTO NhanVien (MaNV, HoTen, SoDienThoai, MatKhauHash, LaQuanLy) VALUES
-('NV0001', N'Nguyễn Văn Quản', '0901000001', '$2b$11$Iy0ISEh2UCVzShkNf7hcGebqzsikOVB89mEKNkVXUXbDTwNH9Zbim', 1),
+('NV0001', N'Dương Viết Tuấn ', '0987', '$2b$11$Iy0ISEh2UCVzShkNf7hcGebqzsikOVB89mEKNkVXUXbDTwNH9Zbim', 1),
 ('NV0002', N'Trần Thị Thu',    '0901000002', '$2b$11$gxZ1Tj4QXKIFMcc6v9jsy.RLmJu0mD7voAzZJo87.DSio.Pv9ih.a', 0),
 ('NV0003', N'Lê Văn Kỹ',       '0901000003', '$2b$11$BAY.iObN49tqjbUMEIbyueIHeYpI7NqIJoZwj/vlBA9.Cf9HiCbbu', 0);
 

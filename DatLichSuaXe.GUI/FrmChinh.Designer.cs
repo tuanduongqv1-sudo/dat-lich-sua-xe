@@ -54,7 +54,7 @@
             this.mnuChinh.Name = "mnuChinh";
             this.mnuChinh.Size = new System.Drawing.Size(901, 30);
             this.mnuChinh.TabIndex = 0;
-        
+
             // 
             // mnuTiepNhanXe
             // 
@@ -66,24 +66,23 @@
             // mnuPhieuSuaChua
             // 
             this.mnuPhieuSuaChua.Name = "mnuPhieuSuaChua";
-            this.mnuPhieuSuaChua.ShowShortcutKeys = false;
             this.mnuPhieuSuaChua.Size = new System.Drawing.Size(126, 26);
             this.mnuPhieuSuaChua.Text = "Phiếu sửa chữa";
-           
+
             // 
             // mnuLapHoaDon
             // 
             this.mnuLapHoaDon.Name = "mnuLapHoaDon";
             this.mnuLapHoaDon.Size = new System.Drawing.Size(110, 26);
             this.mnuLapHoaDon.Text = "Lập hóa đơn";
-           
+
             // 
             // mnuKhachHangXe
             // 
             this.mnuKhachHangXe.Name = "mnuKhachHangXe";
             this.mnuKhachHangXe.Size = new System.Drawing.Size(140, 26);
             this.mnuKhachHangXe.Text = "Khách hàng và xe";
-           
+
             // 
             // mnuDanhMuc
             // 
@@ -102,16 +101,17 @@
             // 
             this.sttChinh.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.sttChinh.ImageScalingSize = new System.Drawing.Size(20, 20);
+            this.sttChinh.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.lblTrangThai});
             this.sttChinh.Location = new System.Drawing.Point(0, 480);
             this.sttChinh.Name = "sttChinh";
             this.sttChinh.Size = new System.Drawing.Size(901, 22);
             this.sttChinh.TabIndex = 1;
-            
+
             // 
             // lblTrangThai
             // 
             this.lblTrangThai.Name = "lblTrangThai";
-            this.lblTrangThai.Size = new System.Drawing.Size(0, 16);
             // 
             // FrmChinh
             // 

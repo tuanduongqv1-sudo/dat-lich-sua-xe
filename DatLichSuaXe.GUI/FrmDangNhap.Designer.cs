@@ -43,12 +43,13 @@
             // 
             // lblTieuDe
             // 
-            this.lblTieuDe.Location = new System.Drawing.Point(245, 90);
+            this.lblTieuDe.AutoSize = true;
+            this.lblTieuDe.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold);
+            this.lblTieuDe.Location = new System.Drawing.Point(132, 90);
             this.lblTieuDe.Name = "lblTieuDe";
-            this.lblTieuDe.Size = new System.Drawing.Size(293, 39);
             this.lblTieuDe.TabIndex = 0;
             this.lblTieuDe.Text = "HỆ THỐNG ĐẶT LỊCH SỬA CHỮA XE MÁY";
-           
+
             // 
             // grpDangNhap
             // 
@@ -81,7 +82,7 @@
             this.lblMatKhau.Size = new System.Drawing.Size(65, 16);
             this.lblMatKhau.TabIndex = 1;
             this.lblMatKhau.Text = "Mật khẩu:";
-           
+
             // 
             // txtSoDienThoai
             // 
@@ -97,7 +98,7 @@
             this.txtMatKhau.PasswordChar = '*';
             this.txtMatKhau.Size = new System.Drawing.Size(100, 22);
             this.txtMatKhau.TabIndex = 3;
-           
+
             // 
             // btnDangNhap
             // 
