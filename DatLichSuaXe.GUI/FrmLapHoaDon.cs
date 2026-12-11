@@ -35,12 +35,18 @@ namespace DatLichSuaXe.GUI
             dgvPhieuHoanThanh.Columns["ThoiGianTiepNhan"].DefaultCellStyle.Format = "dd/MM/yyyy HH:mm";
 
             XoaTrangForm();
+
+            // Có dữ liệu thì chọn sẵn dòng đầu
+            if (dgvPhieuHoanThanh.Rows.Count > 0)
+            {
+                dgvPhieuHoanThanh.Rows[0].Selected = true;
+                ApDungDong(0);
+            }
         }
 
         private void XoaTrangForm()
         {
             maPhieuDangChon = null;
-            dgvPhieuHoanThanh.ClearSelection();
             dgvHangMucTinhTien.DataSource = null;
             lblTongTien.Text = "0 đ";
         }
@@ -49,7 +55,12 @@ namespace DatLichSuaXe.GUI
         {
             if (e.RowIndex < 0) return;   // bấm vào dòng tiêu đề thì bỏ qua
 
-            maPhieuDangChon = dgvPhieuHoanThanh.Rows[e.RowIndex].Cells["MaPhieu"].Value.ToString();
+            ApDungDong(e.RowIndex);
+        }
+
+        private void ApDungDong(int chiSoDong)
+        {
+            maPhieuDangChon = dgvPhieuHoanThanh.Rows[chiSoDong].Cells["MaPhieu"].Value.ToString();
 
             dgvHangMucTinhTien.DataSource = hoaDonBUS.LayHangMucTinhTien(maPhieuDangChon);
 
@@ -59,7 +70,6 @@ namespace DatLichSuaXe.GUI
             dgvHangMucTinhTien.Columns["DonGia"].DefaultCellStyle.Format = "N0";
             dgvHangMucTinhTien.Columns["ThanhTien"].HeaderText = "Thành tiền";
             dgvHangMucTinhTien.Columns["ThanhTien"].DefaultCellStyle.Format = "N0";
-            dgvHangMucTinhTien.ClearSelection();
 
             lblTongTien.Text = string.Format("{0:N0} đ", hoaDonBUS.TinhTongTien(maPhieuDangChon));
         }

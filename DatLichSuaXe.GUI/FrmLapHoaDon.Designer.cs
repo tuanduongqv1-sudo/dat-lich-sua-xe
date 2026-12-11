@@ -32,7 +32,6 @@
             this.dgvPhieuHoanThanh = new System.Windows.Forms.DataGridView();
             this.grpHangMuc = new System.Windows.Forms.GroupBox();
             this.dgvHangMucTinhTien = new System.Windows.Forms.DataGridView();
-            this.lblGhiChuTuChoi = new System.Windows.Forms.Label();
             this.grpThanhToan = new System.Windows.Forms.GroupBox();
             this.lblNhanTongTien = new System.Windows.Forms.Label();
             this.lblTongTien = new System.Windows.Forms.Label();
@@ -83,7 +82,6 @@
             this.grpHangMuc.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.grpHangMuc.Controls.Add(this.lblGhiChuTuChoi);
             this.grpHangMuc.Controls.Add(this.dgvHangMucTinhTien);
             this.grpHangMuc.Location = new System.Drawing.Point(12, 220);
             this.grpHangMuc.Name = "grpHangMuc";
@@ -110,17 +108,6 @@
             this.dgvHangMucTinhTien.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dgvHangMucTinhTien.Size = new System.Drawing.Size(902, 175);
             this.dgvHangMucTinhTien.TabIndex = 0;
-            // 
-            // lblGhiChuTuChoi
-            // 
-            this.lblGhiChuTuChoi.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.lblGhiChuTuChoi.AutoSize = true;
-            this.lblGhiChuTuChoi.ForeColor = System.Drawing.Color.Gray;
-            this.lblGhiChuTuChoi.Location = new System.Drawing.Point(12, 210);
-            this.lblGhiChuTuChoi.Name = "lblGhiChuTuChoi";
-            this.lblGhiChuTuChoi.Size = new System.Drawing.Size(300, 20);
-            this.lblGhiChuTuChoi.TabIndex = 1;
-            this.lblGhiChuTuChoi.Text = "Hạng mục khách từ chối không hiện ở đây";
             // 
             // grpThanhToan
             // 
@@ -215,7 +202,6 @@
         private System.Windows.Forms.DataGridView dgvPhieuHoanThanh;
         private System.Windows.Forms.GroupBox grpHangMuc;
         private System.Windows.Forms.DataGridView dgvHangMucTinhTien;
-        private System.Windows.Forms.Label lblGhiChuTuChoi;
         private System.Windows.Forms.GroupBox grpThanhToan;
         private System.Windows.Forms.Label lblNhanTongTien;
         private System.Windows.Forms.Label lblTongTien;

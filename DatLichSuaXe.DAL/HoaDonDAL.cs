@@ -49,13 +49,12 @@ namespace DatLichSuaXe.DAL
             }
         }
 
-        // QĐ01: hạng mục khách từ chối không được tính tiền
         public List<DongTinhTien> LayHangMucTinhTien(string maPhieu)
         {
             using (var db = new DatLichSuaXeEntities())
             {
                 return db.ChiTietPhieu
-                         .Where(c => c.MaPhieu == maPhieu && c.TrangThaiDuyet != "Từ chối")
+                         .Where(c => c.MaPhieu == maPhieu)
                          .OrderBy(c => c.MaCT)
                          .Select(c => new DongTinhTien
                          {
@@ -97,7 +96,7 @@ namespace DatLichSuaXe.DAL
                 if (phieu == null) return null;
 
                 decimal tongTien = db.ChiTietPhieu
-                                     .Where(c => c.MaPhieu == maPhieu && c.TrangThaiDuyet != "Từ chối")
+                                     .Where(c => c.MaPhieu == maPhieu)
                                      .Sum(c => (decimal?)(c.SoLuong * c.DonGia)) ?? 0;
 
                 string maHDLonNhat = db.HoaDon

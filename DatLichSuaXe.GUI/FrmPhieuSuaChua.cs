@@ -1,8 +1,6 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Windows.Forms;
 using DatLichSuaXe.BUS;
-using DatLichSuaXe.DAL;
 
 namespace DatLichSuaXe.GUI
 {
@@ -11,7 +9,6 @@ namespace DatLichSuaXe.GUI
         private SuaChuaBUS suaChuaBUS = new SuaChuaBUS();
 
         private string maPhieuDangChon = null;
-        private string maCTDangChon = null;
 
         public FrmPhieuSuaChua()
         {
@@ -20,18 +17,6 @@ namespace DatLichSuaXe.GUI
 
         private void FrmPhieuSuaChua_Load(object sender, EventArgs e)
         {
-            numSoLuong.Minimum = 1;
-            numSoLuong.Maximum = 100;
-            numSoLuong.Value = 1;
-
-            List<HangMuc> hangMuc = suaChuaBUS.LayHangMucDangApDung();
-            cboHangMucMoi.Items.Clear();
-            foreach (HangMuc hm in hangMuc)
-                cboHangMucMoi.Items.Add(hm);
-
-            cboHangMucMoi.DisplayMember = "TenHM";
-            cboHangMucMoi.SelectedIndex = -1;
-
             LoadLuoiPhieu();
         }
 
@@ -49,24 +34,51 @@ namespace DatLichSuaXe.GUI
             dgvPhieu.Columns["TrangThai"].HeaderText = "Trạng thái";
 
             XoaTrangPhieu();
+
+            // Có dữ liệu thì chọn sẵn dòng đầu. Lưới luôn tô sáng một dòng sau khi
+            // nạp, nên nếu không chọn sẵn thì người dùng thấy dòng sáng mà bấm nút
+            // lại bị báo "hãy chọn một dòng".
+            if (dgvPhieu.Rows.Count > 0)
+            {
+                dgvPhieu.Rows[0].Selected = true;
+                ApDungPhieu(0);
+            }
+        }
+
+        // Nạp lại lưới rồi chọn lại đúng phiếu vừa thao tác, để thợ không bị
+        // văng về phiếu khác sau khi bấm nút
+        private void NapLaiVaChonLai(string maPhieu)
+        {
+            LoadLuoiPhieu();
+
+            foreach (DataGridViewRow dong in dgvPhieu.Rows)
+            {
+                if (dong.Cells["MaPhieu"].Value.ToString() != maPhieu) continue;
+
+                dong.Selected = true;
+                ApDungPhieu(dong.Index);
+                return;
+            }
         }
 
         private void XoaTrangPhieu()
         {
             maPhieuDangChon = null;
-            maCTDangChon = null;
             lblTrangThai.Text = "—";
             lblSoKmTiepNhan.Text = "—";
             btnChuyenBuoc.Enabled = false;
-            dgvPhieu.ClearSelection();
-            dgvHangMuc.DataSource = null;
         }
 
         private void dgvPhieu_CellClick(object sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex < 0) return;   // bấm vào dòng tiêu đề thì bỏ qua
 
-            DataGridViewRow dong = dgvPhieu.Rows[e.RowIndex];
+            ApDungPhieu(e.RowIndex);
+        }
+
+        private void ApDungPhieu(int chiSoDong)
+        {
+            DataGridViewRow dong = dgvPhieu.Rows[chiSoDong];
 
             maPhieuDangChon = dong.Cells["MaPhieu"].Value.ToString();
             string trangThai = dong.Cells["TrangThai"].Value.ToString();
@@ -78,37 +90,11 @@ namespace DatLichSuaXe.GUI
 
             // Phiếu đã Hoàn thành thì không còn bước nào để chuyển
             btnChuyenBuoc.Enabled = SuaChuaBUS.BuocKeTiep(trangThai) != null;
-
-            LoadLuoiHangMuc();
-        }
-
-        private void LoadLuoiHangMuc()
-        {
-            dgvHangMuc.DataSource = suaChuaBUS.LayHangMuc(maPhieuDangChon);
-
-            dgvHangMuc.Columns["MaCT"].HeaderText = "Mã CT";
-            dgvHangMuc.Columns["TenHangMuc"].HeaderText = "Tên hạng mục";
-            dgvHangMuc.Columns["SoLuong"].HeaderText = "Số lượng";
-            dgvHangMuc.Columns["DonGia"].HeaderText = "Đơn giá";
-            dgvHangMuc.Columns["DonGia"].DefaultCellStyle.Format = "N0";
-            dgvHangMuc.Columns["LyDoDeXuat"].HeaderText = "Lý do đề xuất";
-            dgvHangMuc.Columns["TrangThaiDuyet"].HeaderText = "Trạng thái duyệt";
-
-            dgvHangMuc.ClearSelection();
-            maCTDangChon = null;
-        }
-
-        private void dgvHangMuc_CellClick(object sender, DataGridViewCellEventArgs e)
-        {
-            if (e.RowIndex < 0) return;
-
-            maCTDangChon = dgvHangMuc.Rows[e.RowIndex].Cells["MaCT"].Value.ToString();
         }
 
         private void btnChuyenBuoc_Click(object sender, EventArgs e)
         {
-            // Nhớ bước sắp tới trước khi gọi, vì sau khi nạp lại lưới thì mất lựa chọn
-            string buocSapToi = SuaChuaBUS.BuocKeTiep(lblTrangThai.Text);
+            string maPhieu = maPhieuDangChon;
 
             KetQua kq = suaChuaBUS.ChuyenBuoc(maPhieuDangChon);
 
@@ -118,56 +104,15 @@ namespace DatLichSuaXe.GUI
                 return;
             }
 
-            LoadLuoiPhieu();
+            NapLaiVaChonLai(maPhieu);
 
-            // Phiếu Hoàn thành thì bước kế tiếp của luồng là thu tiền
-            if (buocSapToi != "Hoàn thành")
-            {
-                MessageBox.Show(kq.ThongBao);
-                return;
-            }
-
+            // Phiếu hoàn thành rồi thì bước kế tiếp của luồng là thu tiền
             DialogResult chon = MessageBox.Show(kq.ThongBao + "\n\nMở màn hình Lập hóa đơn ngay?",
                                                 "Phiếu sửa chữa", MessageBoxButtons.YesNo);
             if (chon != DialogResult.Yes) return;
 
             FrmChinh cha = this.MdiParent as FrmChinh;
             if (cha != null) cha.MoManHinhConMoi(new FrmLapHoaDon());
-        }
-
-        private void btnDongY_Click(object sender, EventArgs e)
-        {
-            GhiNhanDuyet(true);
-        }
-
-        private void btnTuChoi_Click(object sender, EventArgs e)
-        {
-            GhiNhanDuyet(false);
-        }
-
-        private void GhiNhanDuyet(bool dongY)
-        {
-            KetQua kq = suaChuaBUS.GhiNhanDuyet(maCTDangChon, dongY);
-            MessageBox.Show(kq.ThongBao);
-            if (kq.ThanhCong) LoadLuoiHangMuc();
-        }
-
-        private void btnThemPhatSinh_Click(object sender, EventArgs e)
-        {
-            HangMuc hangMuc = cboHangMucMoi.SelectedItem as HangMuc;
-            string maHM = hangMuc == null ? null : hangMuc.MaHM;
-
-            KetQua kq = suaChuaBUS.ThemPhatSinh(maPhieuDangChon, maHM,
-                                                (int)numSoLuong.Value, txtLyDo.Text);
-            MessageBox.Show(kq.ThongBao);
-
-            if (kq.ThanhCong)
-            {
-                cboHangMucMoi.SelectedIndex = -1;
-                numSoLuong.Value = 1;
-                txtLyDo.Clear();
-                LoadLuoiHangMuc();
-            }
         }
     }
 }

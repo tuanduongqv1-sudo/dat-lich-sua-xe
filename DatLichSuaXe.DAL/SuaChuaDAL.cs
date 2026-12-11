@@ -15,17 +15,6 @@ namespace DatLichSuaXe.DAL
         public int? SoKmHienTai { get; set; }
     }
 
-    // Một dòng hạng mục của phiếu
-    public class DongChiTiet
-    {
-        public string MaCT { get; set; }
-        public string TenHangMuc { get; set; }
-        public int SoLuong { get; set; }
-        public decimal DonGia { get; set; }
-        public string LyDoDeXuat { get; set; }
-        public string TrangThaiDuyet { get; set; }
-    }
-
     public class SuaChuaDAL
     {
         // Cả năm bước của việc tiếp nhận nằm trong một context và một SaveChanges:
@@ -53,7 +42,7 @@ namespace DatLichSuaXe.DAL
                     ThoiGianTiepNhan = DateTime.Now,
                     SoKmHienTai = soKm,
                     TinhTrangBanDau = tinhTrangBanDau,
-                    TrangThai = "Mới tiếp nhận"
+                    TrangThai = "Đang sửa chữa"
                 });
 
                 // 2. Dịch vụ của lịch hẹn thành hạng mục đầu tiên của phiếu.
@@ -109,38 +98,6 @@ namespace DatLichSuaXe.DAL
             }
         }
 
-        public System.Collections.Generic.List<DongChiTiet> LayHangMuc(string maPhieu)
-        {
-            using (var db = new DatLichSuaXeEntities())
-            {
-                return db.ChiTietPhieu
-                         .Where(c => c.MaPhieu == maPhieu)
-                         .OrderBy(c => c.MaCT)
-                         .Select(c => new DongChiTiet
-                         {
-                             MaCT = c.MaCT,
-                             TenHangMuc = c.HangMuc.TenHM,
-                             SoLuong = c.SoLuong,
-                             DonGia = c.DonGia,
-                             LyDoDeXuat = c.LyDoDeXuat,
-                             TrangThaiDuyet = c.TrangThaiDuyet
-                         })
-                         .ToList();
-            }
-        }
-
-        // Cả dịch vụ lẫn phụ tùng, cho ComboBox thêm phát sinh
-        public System.Collections.Generic.List<HangMuc> LayHangMucDangApDung()
-        {
-            using (var db = new DatLichSuaXeEntities())
-            {
-                return db.HangMuc
-                         .Where(h => h.TrangThai == "Đang áp dụng")
-                         .OrderBy(h => h.Loai).ThenBy(h => h.TenHM)
-                         .ToList();
-            }
-        }
-
         public string LayTrangThaiPhieu(string maPhieu)
         {
             using (var db = new DatLichSuaXeEntities())
@@ -149,16 +106,6 @@ namespace DatLichSuaXe.DAL
                          .Where(p => p.MaPhieu == maPhieu)
                          .Select(p => p.TrangThai)
                          .FirstOrDefault();
-            }
-        }
-
-        // QĐ01: còn dòng Chờ duyệt thì chưa được hoàn thành phiếu
-        public bool ConHangMucChoDuyet(string maPhieu)
-        {
-            using (var db = new DatLichSuaXeEntities())
-            {
-                return db.ChiTietPhieu.Any(c => c.MaPhieu == maPhieu
-                                             && c.TrangThaiDuyet == "Chờ duyệt");
             }
         }
 
@@ -174,54 +121,5 @@ namespace DatLichSuaXe.DAL
             }
         }
 
-        // QĐ02: đơn giá chốt tại thời điểm thêm, đọc từ danh mục rồi ghi xuống bảng
-        public void ThemChiTiet(string maPhieu, string maHM, int soLuong, string lyDo)
-        {
-            using (var db = new DatLichSuaXeEntities())
-            {
-                HangMuc hangMuc = db.HangMuc.FirstOrDefault(h => h.MaHM == maHM);
-                if (hangMuc == null) return;
-
-                string maCTLonNhat = db.ChiTietPhieu
-                                       .OrderByDescending(c => c.MaCT)
-                                       .Select(c => c.MaCT)
-                                       .FirstOrDefault();
-
-                db.ChiTietPhieu.Add(new ChiTietPhieu
-                {
-                    MaCT = SinhMa.Tao("CT", maCTLonNhat),
-                    MaPhieu = maPhieu,
-                    MaHM = maHM,
-                    SoLuong = soLuong,
-                    DonGia = hangMuc.DonGia,
-                    LyDoDeXuat = lyDo,
-                    TrangThaiDuyet = "Chờ duyệt"
-                });
-                db.SaveChanges();
-            }
-        }
-
-        public string LayTrangThaiDuyet(string maCT)
-        {
-            using (var db = new DatLichSuaXeEntities())
-            {
-                return db.ChiTietPhieu
-                         .Where(c => c.MaCT == maCT)
-                         .Select(c => c.TrangThaiDuyet)
-                         .FirstOrDefault();
-            }
-        }
-
-        public void CapNhatDuyet(string maCT, string trangThaiMoi)
-        {
-            using (var db = new DatLichSuaXeEntities())
-            {
-                ChiTietPhieu ct = db.ChiTietPhieu.FirstOrDefault(c => c.MaCT == maCT);
-                if (ct == null) return;
-
-                ct.TrangThaiDuyet = trangThaiMoi;
-                db.SaveChanges();
-            }
-        }
     }
 }

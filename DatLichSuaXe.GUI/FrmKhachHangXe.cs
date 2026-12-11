@@ -44,6 +44,13 @@ namespace DatLichSuaXe.GUI
             dgvKhach.Columns["DiaChi"].HeaderText = "Địa chỉ";
 
             XoaTrangKhach();
+
+            // Có dữ liệu thì chọn sẵn dòng đầu
+            if (dgvKhach.Rows.Count > 0)
+            {
+                dgvKhach.Rows[0].Selected = true;
+                ApDungKhach(0);
+            }
         }
 
         private void LoadXe(string maKH)
@@ -67,6 +74,12 @@ namespace DatLichSuaXe.GUI
             dgvXe.Columns["SoKm"].DefaultCellStyle.Format = "N0";
 
             XoaTrangXe();
+
+            if (dgvXe.Rows.Count > 0)
+            {
+                dgvXe.Rows[0].Selected = true;
+                ApDungXe(0);
+            }
         }
 
         private void XoaTrangKhach()
@@ -75,7 +88,6 @@ namespace DatLichSuaXe.GUI
             txtHoTen.Clear();
             txtSoDienThoai.Clear();
             txtDiaChi.Clear();
-            dgvKhach.ClearSelection();
 
             // Chưa chọn khách thì lưới xe phải rỗng, không để sót xe của khách trước
             dgvXe.DataSource = null;
@@ -88,7 +100,6 @@ namespace DatLichSuaXe.GUI
             txtXeBienSo.Clear();
             txtXeHangXe.Clear();
             txtXeDongXe.Clear();
-            dgvXe.ClearSelection();
         }
 
         private void btnTim_Click(object sender, EventArgs e)
@@ -100,7 +111,12 @@ namespace DatLichSuaXe.GUI
         {
             if (e.RowIndex < 0) return;   // bấm vào dòng tiêu đề thì bỏ qua
 
-            DataGridViewRow dong = dgvKhach.Rows[e.RowIndex];
+            ApDungKhach(e.RowIndex);
+        }
+
+        private void ApDungKhach(int chiSoDong)
+        {
+            DataGridViewRow dong = dgvKhach.Rows[chiSoDong];
 
             maKHDangChon = dong.Cells["MaKH"].Value.ToString();
             txtHoTen.Text = dong.Cells["HoTen"].Value.ToString();
@@ -114,7 +130,12 @@ namespace DatLichSuaXe.GUI
         {
             if (e.RowIndex < 0) return;
 
-            DataGridViewRow dong = dgvXe.Rows[e.RowIndex];
+            ApDungXe(e.RowIndex);
+        }
+
+        private void ApDungXe(int chiSoDong)
+        {
+            DataGridViewRow dong = dgvXe.Rows[chiSoDong];
 
             maXeDangChon = dong.Cells["MaXe"].Value.ToString();
             txtXeBienSo.Text = dong.Cells["BienSo"].Value.ToString();

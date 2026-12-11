@@ -23,12 +23,6 @@ namespace DatLichSuaXe.BUS
             return KetQua.Ok("Tìm thấy " + danhSach.Count + " lịch hẹn.", danhSach);
         }
 
-        public List<DongHangMuc> LayHangMuc(string maPhieu)
-        {
-            if (string.IsNullOrEmpty(maPhieu)) return new List<DongHangMuc>();
-            return traCuuDAL.LayHangMucCuaPhieu(maPhieu);
-        }
-
         public KetQua KhachHuyLich(string maLH, string soDienThoai)
         {
             if (string.IsNullOrEmpty(maLH))

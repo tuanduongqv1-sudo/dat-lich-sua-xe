@@ -55,6 +55,15 @@ namespace DatLichSuaXe.GUI
             dgvLichHen.Columns["GhiChu"].HeaderText = "Ghi chú";
 
             XoaTrangForm();
+
+            // Có dữ liệu thì chọn sẵn dòng đầu. Lưới luôn tô sáng một dòng sau khi
+            // nạp, nên nếu không chọn sẵn thì người dùng thấy dòng sáng mà bấm nút
+            // lại bị báo "hãy chọn một dòng".
+            if (dgvLichHen.Rows.Count > 0)
+            {
+                dgvLichHen.Rows[0].Selected = true;
+                ApDungDong(0);
+            }
         }
 
         private void XoaTrangForm()
@@ -62,14 +71,18 @@ namespace DatLichSuaXe.GUI
             maLHDangChon = null;
             txtSoKm.Clear();
             txtTinhTrang.Clear();
-            dgvLichHen.ClearSelection();
+        }
+
+        private void ApDungDong(int chiSoDong)
+        {
+            maLHDangChon = dgvLichHen.Rows[chiSoDong].Cells["MaLH"].Value.ToString();
         }
 
         private void dgvLichHen_CellClick(object sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex < 0) return;   // bấm vào dòng tiêu đề thì bỏ qua
 
-            maLHDangChon = dgvLichHen.Rows[e.RowIndex].Cells["MaLH"].Value.ToString();
+            ApDungDong(e.RowIndex);
         }
 
         private void btnTiepNhan_Click(object sender, EventArgs e)
@@ -119,16 +132,7 @@ namespace DatLichSuaXe.GUI
             if (kq.ThanhCong) LoadLuoi();
         }
 
-        private void btnHuy_Click(object sender, EventArgs e)
-        {
-            if (!XacNhan("Hủy lịch hẹn này?")) return;
-
-            KetQua kq = lichHenBUS.NhanVienHuyLich(maLHDangChon);
-            MessageBox.Show(kq.ThongBao);
-            if (kq.ThanhCong) LoadLuoi();
-        }
-
-        // Hai thao tác này không hoàn tác được nên phải hỏi lại
+        // Thao tác này không hoàn tác được nên phải hỏi lại
         private bool XacNhan(string cauHoi)
         {
             if (string.IsNullOrEmpty(maLHDangChon))

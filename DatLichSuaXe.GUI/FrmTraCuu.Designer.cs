@@ -33,14 +33,10 @@
             this.btnTraCuu = new System.Windows.Forms.Button();
             this.grpLichHen = new System.Windows.Forms.GroupBox();
             this.dgvLichHen = new System.Windows.Forms.DataGridView();
-            this.grpHangMuc = new System.Windows.Forms.GroupBox();
-            this.dgvHangMuc = new System.Windows.Forms.DataGridView();
             this.btnHuyLich = new System.Windows.Forms.Button();
             this.btnDong = new System.Windows.Forms.Button();
             this.grpLichHen.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvLichHen)).BeginInit();
-            this.grpHangMuc.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dgvHangMuc)).BeginInit();
             this.SuspendLayout();
             // 
             // lblSoDienThoai
@@ -75,7 +71,7 @@
             this.grpLichHen.Controls.Add(this.dgvLichHen);
             this.grpLichHen.Location = new System.Drawing.Point(12, 50);
             this.grpLichHen.Name = "grpLichHen";
-            this.grpLichHen.Size = new System.Drawing.Size(876, 290);
+            this.grpLichHen.Size = new System.Drawing.Size(876, 490);
             this.grpLichHen.TabIndex = 3;
             this.grpLichHen.TabStop = false;
             this.grpLichHen.Text = "Lịch hẹn của bạn";
@@ -93,35 +89,9 @@
             this.dgvLichHen.RowHeadersVisible = false;
             this.dgvLichHen.RowHeadersWidth = 51;
             this.dgvLichHen.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvLichHen.Size = new System.Drawing.Size(852, 255);
+            this.dgvLichHen.Size = new System.Drawing.Size(852, 455);
             this.dgvLichHen.TabIndex = 0;
             this.dgvLichHen.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvLichHen_CellClick);
-            // 
-            // grpHangMuc
-            // 
-            this.grpHangMuc.Controls.Add(this.dgvHangMuc);
-            this.grpHangMuc.Location = new System.Drawing.Point(12, 350);
-            this.grpHangMuc.Name = "grpHangMuc";
-            this.grpHangMuc.Size = new System.Drawing.Size(876, 190);
-            this.grpHangMuc.TabIndex = 4;
-            this.grpHangMuc.TabStop = false;
-            this.grpHangMuc.Text = "Chi tiết hạng mục";
-            // 
-            // dgvHangMuc
-            // 
-            this.dgvHangMuc.AllowUserToAddRows = false;
-            this.dgvHangMuc.AllowUserToDeleteRows = false;
-            this.dgvHangMuc.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
-            this.dgvHangMuc.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvHangMuc.Location = new System.Drawing.Point(12, 25);
-            this.dgvHangMuc.MultiSelect = false;
-            this.dgvHangMuc.Name = "dgvHangMuc";
-            this.dgvHangMuc.ReadOnly = true;
-            this.dgvHangMuc.RowHeadersVisible = false;
-            this.dgvHangMuc.RowHeadersWidth = 51;
-            this.dgvHangMuc.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvHangMuc.Size = new System.Drawing.Size(852, 155);
-            this.dgvHangMuc.TabIndex = 0;
             // 
             // btnHuyLich
             // 
@@ -152,7 +122,6 @@
             this.ClientSize = new System.Drawing.Size(900, 620);
             this.Controls.Add(this.btnDong);
             this.Controls.Add(this.btnHuyLich);
-            this.Controls.Add(this.grpHangMuc);
             this.Controls.Add(this.grpLichHen);
             this.Controls.Add(this.btnTraCuu);
             this.Controls.Add(this.txtSoDienThoai);
@@ -164,8 +133,6 @@
             this.Text = "Tra cứu lịch hẹn";
             this.grpLichHen.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.dgvLichHen)).EndInit();
-            this.grpHangMuc.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.dgvHangMuc)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -178,8 +145,6 @@
         private System.Windows.Forms.Button btnTraCuu;
         private System.Windows.Forms.GroupBox grpLichHen;
         private System.Windows.Forms.DataGridView dgvLichHen;
-        private System.Windows.Forms.GroupBox grpHangMuc;
-        private System.Windows.Forms.DataGridView dgvHangMuc;
         private System.Windows.Forms.Button btnHuyLich;
         private System.Windows.Forms.Button btnDong;
     }

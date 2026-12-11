@@ -39,7 +39,6 @@
             this.cboThoPhuTrach = new System.Windows.Forms.ComboBox();
             this.btnTiepNhan = new System.Windows.Forms.Button();
             this.btnKhongDen = new System.Windows.Forms.Button();
-            this.btnHuy = new System.Windows.Forms.Button();
             this.grpLichHen.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvLichHen)).BeginInit();
             this.grpTiepNhan.SuspendLayout();
@@ -169,23 +168,11 @@
             this.btnKhongDen.UseVisualStyleBackColor = true;
             this.btnKhongDen.Click += new System.EventHandler(this.btnKhongDen_Click);
             // 
-            // btnHuy
-            // 
-            this.btnHuy.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnHuy.Location = new System.Drawing.Point(888, 575);
-            this.btnHuy.Name = "btnHuy";
-            this.btnHuy.Size = new System.Drawing.Size(100, 32);
-            this.btnHuy.TabIndex = 4;
-            this.btnHuy.Text = "Hủy lịch";
-            this.btnHuy.UseVisualStyleBackColor = true;
-            this.btnHuy.Click += new System.EventHandler(this.btnHuy_Click);
-            // 
             // FrmTiepNhanXe
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1000, 660);
-            this.Controls.Add(this.btnHuy);
             this.Controls.Add(this.btnKhongDen);
             this.Controls.Add(this.btnTiepNhan);
             this.Controls.Add(this.grpTiepNhan);
@@ -214,6 +201,5 @@
         private System.Windows.Forms.ComboBox cboThoPhuTrach;
         private System.Windows.Forms.Button btnTiepNhan;
         private System.Windows.Forms.Button btnKhongDen;
-        private System.Windows.Forms.Button btnHuy;
     }
 }

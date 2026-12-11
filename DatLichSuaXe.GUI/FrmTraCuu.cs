@@ -40,7 +40,6 @@ namespace DatLichSuaXe.GUI
             dgvLichHen.DataSource = danhSach;
 
             dgvLichHen.Columns["MaLH"].Visible = false;
-            dgvLichHen.Columns["MaPhieu"].Visible = false;
             dgvLichHen.Columns["ThoiGianHen"].HeaderText = "Thời gian hẹn";
             dgvLichHen.Columns["ThoiGianHen"].DefaultCellStyle.Format = "dd/MM/yyyy HH:mm";
             dgvLichHen.Columns["BienSo"].HeaderText = "Biển số";
@@ -49,17 +48,24 @@ namespace DatLichSuaXe.GUI
             dgvLichHen.Columns["ChiPhi"].HeaderText = "Chi phí";
             dgvLichHen.Columns["ChiPhi"].DefaultCellStyle.Format = "N0";
 
-            dgvLichHen.ClearSelection();
             maLHDangChon = null;
 
-            // Chưa chọn dòng nào thì lưới hạng mục phải rỗng
-            dgvHangMuc.DataSource = null;
+            // Có dữ liệu thì chọn sẵn dòng đầu
+            if (dgvLichHen.Rows.Count > 0)
+            {
+                dgvLichHen.Rows[0].Selected = true;
+                ApDungDong(0);
+            }
+        }
+
+        private void ApDungDong(int chiSoDong)
+        {
+            maLHDangChon = dgvLichHen.Rows[chiSoDong].Cells["MaLH"].Value.ToString();
         }
 
         private void XoaTrangLuoi()
         {
             dgvLichHen.DataSource = null;
-            dgvHangMuc.DataSource = null;
             maLHDangChon = null;
             soDienThoaiDaTra = null;
         }
@@ -68,34 +74,7 @@ namespace DatLichSuaXe.GUI
         {
             if (e.RowIndex < 0) return;   // bấm vào dòng tiêu đề thì bỏ qua
 
-            DataGridViewRow dong = dgvLichHen.Rows[e.RowIndex];
-
-            maLHDangChon = dong.Cells["MaLH"].Value.ToString();
-
-            // Lịch chưa được tiếp nhận thì chưa có phiếu, nên chưa có hạng mục nào
-            object maPhieu = dong.Cells["MaPhieu"].Value;
-            if (maPhieu == null)
-            {
-                dgvHangMuc.DataSource = null;
-                return;
-            }
-
-            NapLuoiHangMuc(traCuuBUS.LayHangMuc(maPhieu.ToString()));
-        }
-
-        private void NapLuoiHangMuc(List<DongHangMuc> danhSach)
-        {
-            dgvHangMuc.DataSource = danhSach;
-
-            dgvHangMuc.Columns["TenHangMuc"].HeaderText = "Tên hạng mục";
-            dgvHangMuc.Columns["SoLuong"].HeaderText = "Số lượng";
-            dgvHangMuc.Columns["DonGia"].HeaderText = "Đơn giá";
-            dgvHangMuc.Columns["DonGia"].DefaultCellStyle.Format = "N0";
-            dgvHangMuc.Columns["ThanhTien"].HeaderText = "Thành tiền";
-            dgvHangMuc.Columns["ThanhTien"].DefaultCellStyle.Format = "N0";
-            dgvHangMuc.Columns["TrangThaiDuyet"].HeaderText = "Trạng thái duyệt";
-
-            dgvHangMuc.ClearSelection();
+            ApDungDong(e.RowIndex);
         }
 
         private void btnHuyLich_Click(object sender, EventArgs e)

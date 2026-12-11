@@ -9,26 +9,11 @@ namespace DatLichSuaXe.DAL
     public class DongTraCuu
     {
         public string MaLH { get; set; }
-        public string MaPhieu { get; set; }
         public DateTime ThoiGianHen { get; set; }
         public string BienSo { get; set; }
         public string DichVu { get; set; }
         public string TrangThai { get; set; }
         public decimal? ChiPhi { get; set; }
-    }
-
-    // Một dòng hạng mục của phiếu đang chọn
-    public class DongHangMuc
-    {
-        public string TenHangMuc { get; set; }
-        public int SoLuong { get; set; }
-        public decimal DonGia { get; set; }
-        public string TrangThaiDuyet { get; set; }
-
-        public decimal ThanhTien
-        {
-            get { return SoLuong * DonGia; }
-        }
     }
 
     public enum TinhTrangHuy
@@ -70,31 +55,12 @@ namespace DatLichSuaXe.DAL
                 return thoLenh.Select(x => new DongTraCuu
                 {
                     MaLH = x.MaLH,
-                    MaPhieu = x.MaPhieu,
                     ThoiGianHen = x.ThoiGianHen,
                     BienSo = x.BienSo,
                     DichVu = x.DichVu,
                     TrangThai = x.MaPhieu == null ? x.TrangThaiLich : x.TrangThaiPhieu,
                     ChiPhi = x.ChiPhi
                 }).ToList();
-            }
-        }
-
-        public List<DongHangMuc> LayHangMucCuaPhieu(string maPhieu)
-        {
-            using (var db = new DatLichSuaXeEntities())
-            {
-                return db.ChiTietPhieu
-                         .Where(c => c.MaPhieu == maPhieu)
-                         .OrderBy(c => c.MaCT)
-                         .Select(c => new DongHangMuc
-                         {
-                             TenHangMuc = c.HangMuc.TenHM,
-                             SoLuong = c.SoLuong,
-                             DonGia = c.DonGia,
-                             TrangThaiDuyet = c.TrangThaiDuyet
-                         })
-                         .ToList();
             }
         }
 

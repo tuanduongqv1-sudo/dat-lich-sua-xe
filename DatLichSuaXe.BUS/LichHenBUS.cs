@@ -65,11 +65,6 @@ namespace DatLichSuaXe.BUS
             return DoiTrangThai(maLH, "Không đến", "Đã đánh dấu khách không đến.");
         }
 
-        public KetQua NhanVienHuyLich(string maLH)
-        {
-            return DoiTrangThai(maLH, "Đã hủy", "Đã hủy lịch hẹn.");
-        }
-
         private KetQua DoiTrangThai(string maLH, string trangThaiMoi, string thongBaoOk)
         {
             if (string.IsNullOrEmpty(maLH))
