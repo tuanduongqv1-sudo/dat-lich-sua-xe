@@ -92,8 +92,22 @@ namespace DatLichSuaXe.GUI
             string maNV = tho == null ? null : tho.MaNV;
 
             KetQua kq = suaChuaBUS.LapPhieu(maLHDangChon, maNV, soKm, txtTinhTrang.Text);
-            MessageBox.Show(kq.ThongBao);
-            if (kq.ThanhCong) LoadLuoi();
+
+            if (!kq.ThanhCong)
+            {
+                MessageBox.Show(kq.ThongBao);
+                return;
+            }
+
+            LoadLuoi();
+
+            // Bước kế tiếp của luồng là cập nhật tiến độ phiếu vừa tạo
+            DialogResult chon = MessageBox.Show(kq.ThongBao + "\n\nMở màn hình Phiếu sửa chữa ngay?",
+                                                "Tiếp nhận xe", MessageBoxButtons.YesNo);
+            if (chon != DialogResult.Yes) return;
+
+            FrmChinh cha = this.MdiParent as FrmChinh;
+            if (cha != null) cha.MoManHinhConMoi(new FrmPhieuSuaChua());
         }
 
         private void btnKhongDen_Click(object sender, EventArgs e)

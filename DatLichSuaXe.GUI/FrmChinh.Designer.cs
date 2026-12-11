@@ -77,6 +77,7 @@
             this.mnuLapHoaDon.Name = "mnuLapHoaDon";
             this.mnuLapHoaDon.Size = new System.Drawing.Size(110, 26);
             this.mnuLapHoaDon.Text = "Lập hóa đơn";
+            this.mnuLapHoaDon.Click += new System.EventHandler(this.mnuLapHoaDon_Click);
 
             // 
             // mnuKhachHangXe

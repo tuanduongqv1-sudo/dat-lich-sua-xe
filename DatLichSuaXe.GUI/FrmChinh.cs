@@ -23,6 +23,11 @@ namespace DatLichSuaXe.GUI
             mnuDanhMuc.Visible = PhienDangNhap.LaQuanLy;
         }
 
+        private void mnuLapHoaDon_Click(object sender, EventArgs e)
+        {
+            MoManHinhCon(new FrmLapHoaDon());
+        }
+
         private void mnuPhieuSuaChua_Click(object sender, EventArgs e)
         {
             MoManHinhCon(new FrmPhieuSuaChua());
@@ -43,8 +48,26 @@ namespace DatLichSuaXe.GUI
             MoManHinhCon(new FrmDanhMuc());
         }
 
-        // Dùng chung cho mọi màn hình con ở các giai đoạn sau
-        private void MoManHinhCon(Form frm)
+        // Mở màn hình kế tiếp của luồng nghiệp vụ. Đóng bản đang mở rồi mở bản mới,
+        // vì bản cũ giữ dữ liệu từ trước khi thao tác vừa rồi xảy ra.
+        public void MoManHinhConMoi(Form frm)
+        {
+            foreach (Form f in this.MdiChildren)
+            {
+                if (f.GetType() == frm.GetType())
+                {
+                    f.Close();
+                    break;
+                }
+            }
+
+            frm.MdiParent = this;
+            frm.WindowState = FormWindowState.Maximized;
+            frm.Show();
+        }
+
+        // Dùng chung cho mọi màn hình con mở từ menu
+        public void MoManHinhCon(Form frm)
         {
             // Màn hình đó đang mở rồi thì đưa lên trước, không mở thêm bản thứ hai
             foreach (Form f in this.MdiChildren)

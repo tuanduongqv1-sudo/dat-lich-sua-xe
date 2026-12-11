@@ -58,6 +58,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="DanhMucBUS.cs" />
+    <Compile Include="HoaDonBUS.cs" />
     <Compile Include="KetQua.cs" />
     <Compile Include="KhachHangBUS.cs" />
     <Compile Include="LichHenBUS.cs" />

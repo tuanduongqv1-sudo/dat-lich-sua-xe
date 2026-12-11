@@ -107,9 +107,32 @@ namespace DatLichSuaXe.GUI
 
         private void btnChuyenBuoc_Click(object sender, EventArgs e)
         {
+            // Nhớ bước sắp tới trước khi gọi, vì sau khi nạp lại lưới thì mất lựa chọn
+            string buocSapToi = SuaChuaBUS.BuocKeTiep(lblTrangThai.Text);
+
             KetQua kq = suaChuaBUS.ChuyenBuoc(maPhieuDangChon);
-            MessageBox.Show(kq.ThongBao);
-            if (kq.ThanhCong) LoadLuoiPhieu();
+
+            if (!kq.ThanhCong)
+            {
+                MessageBox.Show(kq.ThongBao);
+                return;
+            }
+
+            LoadLuoiPhieu();
+
+            // Phiếu Hoàn thành thì bước kế tiếp của luồng là thu tiền
+            if (buocSapToi != "Hoàn thành")
+            {
+                MessageBox.Show(kq.ThongBao);
+                return;
+            }
+
+            DialogResult chon = MessageBox.Show(kq.ThongBao + "\n\nMở màn hình Lập hóa đơn ngay?",
+                                                "Phiếu sửa chữa", MessageBoxButtons.YesNo);
+            if (chon != DialogResult.Yes) return;
+
+            FrmChinh cha = this.MdiParent as FrmChinh;
+            if (cha != null) cha.MoManHinhConMoi(new FrmLapHoaDon());
         }
 
         private void btnDongY_Click(object sender, EventArgs e)
