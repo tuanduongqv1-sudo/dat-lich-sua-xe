@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="DatLichSuaXe.BUS/DatLichSuaXe.BUS.csproj" Id="333ff44c-7a86-4dc5-860a-8aa99f69883a" />
+  <Project Path="DatLichSuaXe.DAL/DatLichSuaXe.DAL.csproj" Id="a7e77133-abf2-4d14-8a82-3450f3c3fe3c" />
+  <Project Path="DatLichSuaXe.GUI/DatLichSuaXe.GUI.csproj" Id="d3382719-d9af-4cbb-aaad-3f17bf356a33" />
+</Solution>

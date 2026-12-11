@@ -1,0 +1,20 @@
+# Visual Studio
+.vs/
+*.suo
+*.user
+*.userprefs
+
+# Kết quả build
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+
+# NuGet — Visual Studio tự tải lại khi build
+packages/
+*.nupkg
+
+# Rác hệ thống
+Thumbs.db
+Desktop.ini
+*.log
