@@ -10,6 +10,18 @@ namespace DatLichSuaXe.DAL
         BienSoCuaKhachKhac
     }
 
+    // Một dòng trên lưới lịch hẹn chờ tiếp nhận
+    public class DongChoTiepNhan
+    {
+        public string MaLH { get; set; }
+        public System.DateTime ThoiGianHen { get; set; }
+        public string BienSo { get; set; }
+        public string KhachHang { get; set; }
+        public string DienThoai { get; set; }
+        public string DichVu { get; set; }
+        public string GhiChu { get; set; }
+    }
+
     public class LichHenDAL
     {
         // Cả bốn bước tạo khách, tạo xe, cập nhật và tạo lịch hẹn nằm trong MỘT context
@@ -99,6 +111,43 @@ namespace DatLichSuaXe.DAL
 
                 db.SaveChanges();
                 return maMoi;
+            }
+        }
+
+        // Lịch còn Đã xác nhận, sắp theo giờ hẹn tăng dần.
+        // Hiện cả lịch đã quá giờ, để nhân viên còn đánh dấu Không đến.
+        public System.Collections.Generic.List<DongChoTiepNhan> LayChoTiepNhan()
+        {
+            using (var db = new DatLichSuaXeEntities())
+            {
+                return db.LichHen
+                         .Where(l => l.TrangThai == "Đã xác nhận")
+                         .OrderBy(l => l.ThoiGianHen)
+                         .Select(l => new DongChoTiepNhan
+                         {
+                             MaLH = l.MaLH,
+                             ThoiGianHen = l.ThoiGianHen,
+                             BienSo = l.XeMay.BienSo,
+                             KhachHang = l.XeMay.KhachHang.HoTen,
+                             DienThoai = l.XeMay.KhachHang.SoDienThoai,
+                             DichVu = l.HangMuc.TenHM,
+                             GhiChu = l.GhiChu
+                         })
+                         .ToList();
+            }
+        }
+
+        // Chỉ đổi được khi lịch đang ở Đã xác nhận. Trả về false nếu không còn hợp lệ.
+        public bool DoiTrangThaiLich(string maLH, string trangThaiMoi)
+        {
+            using (var db = new DatLichSuaXeEntities())
+            {
+                LichHen lich = db.LichHen.FirstOrDefault(l => l.MaLH == maLH);
+                if (lich == null || lich.TrangThai != "Đã xác nhận") return false;
+
+                lich.TrangThai = trangThaiMoi;
+                db.SaveChanges();
+                return true;
             }
         }
     }

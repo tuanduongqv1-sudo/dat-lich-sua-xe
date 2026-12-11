@@ -61,6 +61,7 @@
             this.mnuTiepNhanXe.Name = "mnuTiepNhanXe";
             this.mnuTiepNhanXe.Size = new System.Drawing.Size(111, 26);
             this.mnuTiepNhanXe.Text = "Tiếp nhận xe";
+            this.mnuTiepNhanXe.Click += new System.EventHandler(this.mnuTiepNhanXe_Click);
 
             // 
             // mnuPhieuSuaChua
@@ -68,6 +69,7 @@
             this.mnuPhieuSuaChua.Name = "mnuPhieuSuaChua";
             this.mnuPhieuSuaChua.Size = new System.Drawing.Size(126, 26);
             this.mnuPhieuSuaChua.Text = "Phiếu sửa chữa";
+            this.mnuPhieuSuaChua.Click += new System.EventHandler(this.mnuPhieuSuaChua_Click);
 
             // 
             // mnuLapHoaDon

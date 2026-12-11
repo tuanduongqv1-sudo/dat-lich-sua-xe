@@ -68,6 +68,7 @@
     <Compile Include="PhieuSuaChua.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="SinhMa.cs" />
+    <Compile Include="SuaChuaDAL.cs" />
     <Compile Include="XeMay.cs" />
   </ItemGroup>
   <ItemGroup>

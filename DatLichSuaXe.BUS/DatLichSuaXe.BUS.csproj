@@ -61,6 +61,7 @@
     <Compile Include="KetQua.cs" />
     <Compile Include="KhachHangBUS.cs" />
     <Compile Include="LichHenBUS.cs" />
+    <Compile Include="SuaChuaBUS.cs" />
     <Compile Include="TraCuuBUS.cs" />
     <Compile Include="NhanVienBUS.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

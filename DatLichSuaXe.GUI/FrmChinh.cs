@@ -23,6 +23,16 @@ namespace DatLichSuaXe.GUI
             mnuDanhMuc.Visible = PhienDangNhap.LaQuanLy;
         }
 
+        private void mnuPhieuSuaChua_Click(object sender, EventArgs e)
+        {
+            MoManHinhCon(new FrmPhieuSuaChua());
+        }
+
+        private void mnuTiepNhanXe_Click(object sender, EventArgs e)
+        {
+            MoManHinhCon(new FrmTiepNhanXe());
+        }
+
         private void mnuKhachHangXe_Click(object sender, EventArgs e)
         {
             MoManHinhCon(new FrmKhachHangXe());

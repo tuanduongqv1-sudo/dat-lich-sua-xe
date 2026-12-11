@@ -75,6 +75,18 @@
     <Compile Include="FrmDatLich.Designer.cs">
       <DependentUpon>FrmDatLich.cs</DependentUpon>
     </Compile>
+    <Compile Include="FrmPhieuSuaChua.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmPhieuSuaChua.Designer.cs">
+      <DependentUpon>FrmPhieuSuaChua.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FrmTiepNhanXe.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmTiepNhanXe.Designer.cs">
+      <DependentUpon>FrmTiepNhanXe.cs</DependentUpon>
+    </Compile>
     <Compile Include="FrmTraCuu.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -104,6 +116,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="FrmDatLich.resx">
       <DependentUpon>FrmDatLich.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmPhieuSuaChua.resx">
+      <DependentUpon>FrmPhieuSuaChua.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmTiepNhanXe.resx">
+      <DependentUpon>FrmTiepNhanXe.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FrmTraCuu.resx">
       <DependentUpon>FrmTraCuu.cs</DependentUpon>

@@ -55,6 +55,32 @@ namespace DatLichSuaXe.BUS
                            + ".\nVui lòng ghi lại để tra cứu.", maLH);
         }
 
+        public System.Collections.Generic.List<DongChoTiepNhan> LayChoTiepNhan()
+        {
+            return lichHenDAL.LayChoTiepNhan();
+        }
+
+        public KetQua DanhDauKhongDen(string maLH)
+        {
+            return DoiTrangThai(maLH, "Không đến", "Đã đánh dấu khách không đến.");
+        }
+
+        public KetQua NhanVienHuyLich(string maLH)
+        {
+            return DoiTrangThai(maLH, "Đã hủy", "Đã hủy lịch hẹn.");
+        }
+
+        private KetQua DoiTrangThai(string maLH, string trangThaiMoi, string thongBaoOk)
+        {
+            if (string.IsNullOrEmpty(maLH))
+                return KetQua.Loi("Hãy chọn một lịch hẹn trên danh sách trước.");
+
+            if (!lichHenDAL.DoiTrangThaiLich(maLH, trangThaiMoi))
+                return KetQua.Loi("Lịch hẹn này không còn ở trạng thái Đã xác nhận.");
+
+            return KetQua.Ok(thongBaoOk);
+        }
+
         private string LamSach(string chuoi)
         {
             return string.IsNullOrWhiteSpace(chuoi) ? null : chuoi.Trim();
