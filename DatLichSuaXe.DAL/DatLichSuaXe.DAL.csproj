@@ -55,6 +55,8 @@
   <ItemGroup>
     <Compile Include="ChiTietPhieu.cs" />
     <Compile Include="HangMuc.cs" />
+    <Compile Include="HangMucDAL.cs" />
+    <Compile Include="KhachHangDAL.cs" />
     <Compile Include="HoaDon.cs" />
     <Compile Include="KhachHang.cs" />
     <Compile Include="LichHen.cs" />

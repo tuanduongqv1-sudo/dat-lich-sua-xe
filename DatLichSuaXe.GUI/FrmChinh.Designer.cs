@@ -82,6 +82,7 @@
             this.mnuKhachHangXe.Name = "mnuKhachHangXe";
             this.mnuKhachHangXe.Size = new System.Drawing.Size(140, 26);
             this.mnuKhachHangXe.Text = "Khách hàng và xe";
+            this.mnuKhachHangXe.Click += new System.EventHandler(this.mnuKhachHangXe_Click);
 
             // 
             // mnuDanhMuc
@@ -89,6 +90,7 @@
             this.mnuDanhMuc.Name = "mnuDanhMuc";
             this.mnuDanhMuc.Size = new System.Drawing.Size(158, 26);
             this.mnuDanhMuc.Text = "Dịch vụ và phụ tùng";
+            this.mnuDanhMuc.Click += new System.EventHandler(this.mnuDanhMuc_Click);
             // 
             // mnuDangXuat
             // 

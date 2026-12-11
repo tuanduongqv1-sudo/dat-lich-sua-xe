@@ -23,6 +23,35 @@ namespace DatLichSuaXe.GUI
             mnuDanhMuc.Visible = PhienDangNhap.LaQuanLy;
         }
 
+        private void mnuKhachHangXe_Click(object sender, EventArgs e)
+        {
+            MoManHinhCon(new FrmKhachHangXe());
+        }
+
+        private void mnuDanhMuc_Click(object sender, EventArgs e)
+        {
+            MoManHinhCon(new FrmDanhMuc());
+        }
+
+        // Dùng chung cho mọi màn hình con ở các giai đoạn sau
+        private void MoManHinhCon(Form frm)
+        {
+            // Màn hình đó đang mở rồi thì đưa lên trước, không mở thêm bản thứ hai
+            foreach (Form f in this.MdiChildren)
+            {
+                if (f.GetType() == frm.GetType())
+                {
+                    f.Activate();
+                    frm.Dispose();
+                    return;
+                }
+            }
+
+            frm.MdiParent = this;
+            frm.WindowState = FormWindowState.Maximized;
+            frm.Show();
+        }
+
         private void mnuDangXuat_Click(object sender, EventArgs e)
         {
             this.Close();   // FormClosed bên dưới lo phần còn lại
