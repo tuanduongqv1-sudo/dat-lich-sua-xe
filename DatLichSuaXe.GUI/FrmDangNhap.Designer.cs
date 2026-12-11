@@ -47,7 +47,7 @@
             this.lblTieuDe.Name = "lblTieuDe";
             this.lblTieuDe.Size = new System.Drawing.Size(293, 39);
             this.lblTieuDe.TabIndex = 0;
-            this.lblTieuDe.Text = "HỆ THỐNG ĐẶT LỊCH SỮA CHỮA XE MÁY ";
+            this.lblTieuDe.Text = "HỆ THỐNG ĐẶT LỊCH SỬA CHỮA XE MÁY";
            
             // 
             // grpDangNhap
@@ -62,7 +62,7 @@
             this.grpDangNhap.Size = new System.Drawing.Size(473, 150);
             this.grpDangNhap.TabIndex = 1;
             this.grpDangNhap.TabStop = false;
-            this.grpDangNhap.Text = "Đăng nhập dành cho nhân viên ";
+            this.grpDangNhap.Text = "Đăng nhập dành cho nhân viên";
             // 
             // lblSoDienThoai
             // 
@@ -71,7 +71,7 @@
             this.lblSoDienThoai.Name = "lblSoDienThoai";
             this.lblSoDienThoai.Size = new System.Drawing.Size(95, 16);
             this.lblSoDienThoai.TabIndex = 0;
-            this.lblSoDienThoai.Text = "Số Điện Thoại ";
+            this.lblSoDienThoai.Text = "Số điện thoại:";
             // 
             // lblMatKhau
             // 
@@ -80,7 +80,7 @@
             this.lblMatKhau.Name = "lblMatKhau";
             this.lblMatKhau.Size = new System.Drawing.Size(65, 16);
             this.lblMatKhau.TabIndex = 1;
-            this.lblMatKhau.Text = "Mật Khẩu ";
+            this.lblMatKhau.Text = "Mật khẩu:";
            
             // 
             // txtSoDienThoai
@@ -94,6 +94,7 @@
             // 
             this.txtMatKhau.Location = new System.Drawing.Point(199, 68);
             this.txtMatKhau.Name = "txtMatKhau";
+            this.txtMatKhau.PasswordChar = '*';
             this.txtMatKhau.Size = new System.Drawing.Size(100, 22);
             this.txtMatKhau.TabIndex = 3;
            
@@ -104,7 +105,7 @@
             this.btnDangNhap.Name = "btnDangNhap";
             this.btnDangNhap.Size = new System.Drawing.Size(82, 23);
             this.btnDangNhap.TabIndex = 4;
-            this.btnDangNhap.Text = "Đăng nhập ";
+            this.btnDangNhap.Text = "Đăng nhập";
             this.btnDangNhap.Click += new System.EventHandler(this.btnDangNhap_Click);
             this.btnDangNhap.UseVisualStyleBackColor = true;
             // 
@@ -115,7 +116,7 @@
             this.lblKhachHang.Name = "lblKhachHang";
             this.lblKhachHang.Size = new System.Drawing.Size(440, 20);
             this.lblKhachHang.TabIndex = 2;
-            this.lblKhachHang.Text = "Khách hàng không cần đăng nhập ";
+            this.lblKhachHang.Text = "Khách hàng không cần đăng nhập";
             // 
             // btnDatLich
             // 
@@ -124,7 +125,7 @@
             this.btnDatLich.Name = "btnDatLich";
             this.btnDatLich.Size = new System.Drawing.Size(125, 41);
             this.btnDatLich.TabIndex = 3;
-            this.btnDatLich.Text = "Đặt lịch hẹn ";
+            this.btnDatLich.Text = "Đặt lịch hẹn";
             this.btnDatLich.Click += new System.EventHandler(this.btnDatLich_Click);
             this.btnDatLich.UseVisualStyleBackColor = true;
             // 
@@ -134,7 +135,7 @@
             this.btnTraCuu.Name = "btnTraCuu";
             this.btnTraCuu.Size = new System.Drawing.Size(125, 41);
             this.btnTraCuu.TabIndex = 4;
-            this.btnTraCuu.Text = "Tra cứ lịch hẹn ";
+            this.btnTraCuu.Text = "Tra cứu lịch hẹn";
             this.btnTraCuu.Click += new System.EventHandler(this.btnTraCuu_Click);
             this.btnTraCuu.UseVisualStyleBackColor = true;
             // 
@@ -149,7 +150,11 @@
             this.Controls.Add(this.grpDangNhap);
             this.Controls.Add(this.lblTieuDe);
             this.Name = "FrmDangNhap";
-            this.Text = "FrmDangNhap";
+            this.Text = "Đăng nhập";
+            this.AcceptButton = this.btnDangNhap;
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
+            this.MaximizeBox = false;
             this.grpDangNhap.ResumeLayout(false);
             this.grpDangNhap.PerformLayout();
             this.ResumeLayout(false);

@@ -48,11 +48,5 @@ namespace DatLichSuaXe.GUI
         {
             MessageBox.Show("Màn hình tra cứu làm ở giai đoạn 4.");
         }
-
-        // Hàm rỗng do lỡ double-click vào ô số điện thoại.
-        // Giữ lại vì file Designer đang trỏ tới nó; xóa đi là lỗi biên dịch.
-        private void txtSoDienThoai_TextChanged(object sender, EventArgs e)
-        {
-        }
     }
 }
