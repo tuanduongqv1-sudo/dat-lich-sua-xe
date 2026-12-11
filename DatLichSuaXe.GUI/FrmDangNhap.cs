@@ -50,7 +50,11 @@ namespace DatLichSuaXe.GUI
 
         private void btnTraCuu_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("Màn hình tra cứu làm ở giai đoạn 4.");
+            // Màn hình của khách, đứng riêng ngoài khung MDI
+            using (FrmTraCuu frm = new FrmTraCuu())
+            {
+                frm.ShowDialog(this);
+            }
         }
     }
 }
